@@ -1,109 +1,120 @@
-let mista = [];
-const skore = document.getElementById("skore");
-const skoreFinal = document.getElementById("skoreFinal");
+const graf = document.getElementById('PrvniGraf');
 
-for (let i = 0; i < 12; i++){
-    mista[i] = document.getElementById(i);
-}
+main(1, 0, 0);
 
-let pokusu = 0; // počet otočení
+async function nactiData() {
+  try {
+    let datasetData = await fetch('Data.csv');
 
-let posl_cislo = 100;
-let prave_cislo = 100;
-let lzeOtocitVse = true; // neaktivní blokace otáčení při přiřazení nesprávné dvojice
+    let textData = await datasetData.text();   
 
-let karticky = ["52t", "KT8", "NB18", "RegioFox", "RegioPanter", "Trollino24", "52t", "KT8", "NB18", "RegioFox", "RegioPanter", "Trollino24"];
+    let radkyData = textData.split('\n');
 
-let noveKarticky = []; // zamíchaný seznam kartiček
-let neotacet = []; // kartičky uhodnuté a které nelze otáčet zpět
-zamichat();
+    let prvniRadek = radkyData[0].split(';');
 
-function otoc(cislo){
-    if (lzeOtocit(cislo) == true && lzeOtocitVse == true){
-        lokace = "./Karticky/" + noveKarticky[cislo] + ".png";
-        mista[cislo].src = lokace;
-        pokusu = pokusu + 1;
+    let pocetBunek = prvniRadek.length;
 
-        if (jeSuda(pokusu)){
-            prave_cislo = cislo;
-            if (noveKarticky[cislo] == noveKarticky[posl_cislo]){
-                neotacet.push(cislo, posl_cislo);
-                zkontrolujHotovost();
-                console.log(neotacet);
+    let seznam = [];
+
+    for (let i = 3; i < radkyData.length; i++){
+
+        let bunky_radek = radkyData[i].split(';');
+
+        for (let d = 1; d < pocetBunek; d++){
+            let bunka = bunky_radek[d];
+            if (bunka == "" || bunka == "null"){
+                bunky_radek[d] = "null";
             } else{
-                lzeOtocitVse = false;
-                setTimeout(() => {
-                    mista[posl_cislo].src = "./Karticky/zakryteLogoPexeso2.png";
-                    mista[cislo].src = "./Karticky/zakryteLogoPexeso2.png";
-                    lzeOtocitVse = true;
-                    posl_cislo = 100; 
-                    prave_cislo = 100;
-                }, 800);
-            }
-            skore.innerHTML = pokusu / 2;
-        }
-        else{
-            posl_cislo = cislo;
-        }
-    }
-
-}
-
-function lzeOtocit(cislo){
-    if (neotacet.includes(cislo) || posl_cislo == cislo || prave_cislo == cislo){
-        return false;
-    }
-    else{
-        return true;
-    }
-}
-
-function zkontrolujHotovost(){
-    if (neotacet.length == 12){
-        skoreFinal.innerHTML = pokusu / 2;
-        document.getElementById('hotovo').showModal();
-    }
-}
-
-function reset(){
-    for(let i = 0; i < 12; i++){
-        mista[i].src = "./Karticky/zakryteLogoPexeso2.png";
-        pokusu = 0;
-        skore.innerHTML = 0;
-        neotacet = [];
-    }
-}
-
-function zamichat(){
-
-    reset();
-
-    let obsazene_pozice = [];
-
-    for (let i = 0; i < karticky.length; i++){
-
-        let spravneCislo = false;
-
-        while(spravneCislo == false){
-
-            let moznaPozice = Math.floor(Math.random() * 12);
-
-            if (!(obsazene_pozice.includes(moznaPozice))){
-
-                noveKarticky[i] = karticky[moznaPozice];
-                obsazene_pozice.push(moznaPozice);
-                spravneCislo = true;
+                if (isNaN(bunka)){
+                    try {
+                        let rozdeleno = bunka.split(',');
+                        bunky_radek[d] = Number(rozdeleno[0]);
+                    } catch(chyba){
+                        continue;
+                    }
+                } else{
+                    bunky_radek[d] = Number(bunka);
+                }
+                
             }
         }
+        seznam.push(bunky_radek);
+    }
+
+    main(2, seznam, prvniRadek);
+
+  } catch (chyba) {
+    console.error("Při stahování nebo zpracování nastala chyba:", chyba);
+  }
+}
+
+async function vytvorGraf(typ, labelY, labelData, dataX){
+    new Chart(graf, {
+        type: typ,
+        data: {
+          labels: labelY,
+          datasets: [{
+            label: labelData,
+            data: dataX,
+          }]
+        },
+    })
+}
+
+async function vytvorObjekty(){
+
+}
+
+function main(cast, data1, data2){
+    if (cast == 1){
+        nactiData();
+    }
+    else if (cast == 2){
+        let seznam = data1; // [][]
+        let prvniRadek = data2; // []
+
+        console.log(seznam[8]);
+        prumer_za_den(seznam);
+        
+    } else if (cast == 3){
+        let prumery = data1;
+        let datumy = data2;
+        console.log("Průměry: " + prumery);
+        console.log("Datumy: " + datumy);   
+        vytvorGraf('line', datumy , "Průměrné zpoždění na den v minutách", prumery)
     }
 }
 
-function jeSuda(cislo){
-    let zaokrouhlit = Math.floor(cislo / 2);
-    if (zaokrouhlit * 2 == cislo){
-        return true;
+// Další funkce
+function prumer(radek){
+    let celkem = 0;
+    let pocetHodnot = 0;
+    for (let i = 1; i < radek.length; i++){
+        let cislo = radek[i];
+
+        if (!(cislo == "null")){
+            celkem = celkem + radek[i];
+            pocetHodnot = pocetHodnot + 1;
+        }
+
     }
-    else{
-        return false;
+    let vysledek = Math.round(celkem / pocetHodnot);
+    return vysledek;                                                                              
+}
+
+async function prumer_za_den(seznam){
+    let prumery = [];
+    let datumy = nahrajDatumy(seznam);
+    for (let i = 3; i < seznam.length; i++){
+        prumery.push(prumer(seznam[i]));
     }
+    main(3, prumery, datumy);
+}
+
+function nahrajDatumy(seznam){
+    let datumy = [];
+    for (let i = 3; i < seznam.length; i++){
+        datumy.push(seznam[i][0]);
+    }
+    return datumy;
 }

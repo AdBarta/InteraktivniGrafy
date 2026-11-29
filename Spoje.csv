@@ -1,0 +1,63 @@
+﻿Kategorie;Spoj;Linka;Dopravce;Výchozí stanice;Odjezd;Cílová stanice;Příjezd;Počet kilometrů;Poslední stanice ČR;Příjezd2;Počet kilometrů3;Odkaz ↑
+Os;9610;S4;České dráhy;Praha-Bubny;6:44;Kralupy n.Vltavou;7:15;25;;;;
+Os;9636;S4;České dráhy;Praha-Bubny;14:14;Kralupy n.Vltavou;14:45;25;;;;Odkaz
+Os;9617;S4;České dráhy;Kralupy n.Vltavou;8:12;Praha-Bubny;8:42;25;;;;
+Os;9635;S4;České dráhy;Kralupy n.Vltavou;14:12;Praha-Bubny;14:42;25;;;;Odkaz
+Os;28110;S49;RegioJet;Praha-Hostivař;7:33;Roztoky u Prahy;8:00;21;;;;
+Os;28150;S49;RegioJet;Praha-Hostivař;17:33;Roztoky u Prahy;18:00;21;;;;Odkaz
+Os;28115/28117;S49;RegioJet;Roztoky u Prahy;8:45/9:15;Praha-Hostivař;9:11;21;;;;
+Os;28139;S49;RegioJet;Roztoky u Prahy;14:45;Praha-Hostivař;15:13;21;;;;Odkaz
+Os;8812;S7;České dráhy;Praha hl.n.;6:16;Beroun;7:06;43;;;;
+Os;8822;S7;České dráhy;Praha hl.n.;8:46;Beroun;9:36;43;;;;
+Os;8842;S7;České dráhy;Praha hl.n.;13:46;Beroun;14:36;43;;;;
+Os;8860;S7;České dráhy;Praha hl.n.;18:16;Beroun;19:06;43;;;;Odkaz
+Os;8817;S7;České dráhy;Beroun;6:45;Praha hl.n.;7:38;43;;;;
+Os;8827;S7;České dráhy;Beroun;9:15;Praha hl.n.;10:08;43;;;;
+Os;8841;S7;České dráhy;Beroun;12:45;Praha hl.n.;13:38;43;;;;
+Os;8853;S7;České dráhy;Beroun;15:45;Praha hl.n.;16:38;43;;;;Odkaz
+Os;28211;S61;RegioJet;Praha hl.n.;7:52;Úvaly;8:20;23;;;;
+Os;28251;S61;RegioJet;Praha hl.n.;17:52;Úvaly;18:20;23;;;;Odkaz
+Os;28214;S61;RegioJet;Úvaly;8:42;Praha hl.n.;9:11;23;;;;
+Os;28238;S61;RegioJet;Úvaly;14:42;Praha hl.n.;15:11;23;;;;Odkaz
+Os;5819/25819;S2;České dráhy;Praha hl.n.;8:54;Kolín;10:28;73;;;;
+Os;5837/25387;S2;České dráhy;Praha hl.n.;15:54;Kolín;17:28;73;;;;Odkaz
+Os;5814;S2;České dráhy;Kolín;6:30/6:32;Praha hl.n.;8:02;73;;;;
+Os;5852;S2;České dráhy;Kolín;18:30/18:32;Praha hl.n.;20:02;73;;;;Odkaz
+R;977;R9;České dráhy;Praha-Vršovice;7:55;Brno hl. n.;11:44;260;;;;
+R;993/983;R9;České dráhy;Praha-Vršovice;13:52/13:55;Brno hl. n.;17:53;260;;;;Odkaz
+R;988;R9;České dráhy;Brno hl. n.;6:15;Praha-Vršovice;10:03;260;;;;
+R;976;R9;České dráhy;Brno hl. n.;16:13;Praha-Vršovice;20:03;260;;;;Odkaz
+IC;562;Ex6;České dráhy;Praha-Vysočany;12:22;Cheb;15:26;219;;;;Odkaz
+IC;563;Ex6;České dráhy;Cheb;16:33;Praha-Vysočany;19:34;219;;;;Odkaz
+RJ;1031;-;RegioJet;Praha-Zahradní Město;5:47;Budapest-Deli pu;13:14;667;Břeclav;9:17;321;
+rj;53;Ex3;České dráhy;Praha hl.n.;6:37;Villach Hbf;14:27;780;Břeclav;9:47;314;
+rj;275;Ex3;České dráhy;Praha hl.n.;7:37;Budapest-Nyugati pu;14:28;610;Břeclav;10:47;314;
+RJ;1033;-;RegioJet;Praha-Zahradní Město;8:47;Budapest-Deli pu;16:14;667;Břeclav;12:17;321;
+rj;277;Ex3;České dráhy;Praha hl.n.;9:37;Budapest-Nyugati pu;16:28;610;Břeclav;12:47;314;
+RJ;1043;-;RegioJet;Praha-Zahradní Město;10:47;Bratislava hl.st.;15:28;403;Břeclav;14:17;321;
+rj;253;Ex3;České dráhy;Praha hl.n.;12:37;Wien Hbf;16:49;409;Břeclav;15:47;314;
+RJ;1037;-;RegioJet;Praha-Zahradní Město;15:47;Wien Hbf;20:18;416;Břeclav;19:17;321;
+rj;257;Ex3;České dráhy;Praha hl.n.;16:37;Wien Hbf;20:49;409;Břeclav;19:47;314;
+RJ;1047;-;RegioJet;Praha-Zahradní Město;16:47;Bratislava hl.st.;21:47;403;Břeclav;20:17;321;Odkaz
+RJ;1042;-;RegioJet;Brno hl. n.;6:09;Praha-Zahradní Město;9:10;262;;;;
+RJ;1044;-;RegioJet;Bratislava hl.st.;5:17;Praha-Zahradní Město;10:10;403;;;;
+RJ;1032;-;RegioJet;Budapest-Deli pu;7:45;Praha-Zahradní Město;15:10;667;;;;
+RJ;1048;-;RegioJet;Bratislava hl.st.;12:26;Praha-Zahradní Město;17:10;403;;;;Odkaz
+rj;258;Ex3;České dráhy;Wien Hbf;5:10;Praha hl.n.;9:23;404;;;;
+EC;280;Ex3;České dráhy;Budapest-Nyugati pu;5:30;Praha hl.n.;12:23;610;;;;
+EC;278;Ex3;České dráhy;Budapest-Nyugati pu;9:30;Praha hl.n.;16:23;610;;;;
+rj;276;Ex3;České dráhy;Budapest-Nyugati pu;11:30;Praha hl.n.;18:23;610;;;;Odkaz
+RJ;1005;-;RegioJet;Praha-Zahradní Město;9:21;Ostrava hl. n.;13:10;363;;;;
+SC;505;-;České dráhy;Praha hl.n.;11:31;Ostrava hl. n.;14:46;356;;;;Odkaz
+RJ;1009;-;RegioJet;Praha-Zahradní Město;13:21;Havířov;17:32;381;;;;Odkaz
+SC;511;-;České dráhy;Praha hl.n.;15:31;Bohumín;18:54;364;;;;Odkaz
+SC;510;-;České dráhy;Bohumín;8:58;Praha hl.n.;12:28;364;;;;
+SC;506;-;České dráhy;Ostrava hl. n.;13:07;Praha hl.n.;16:28;356;;;;Odkaz
+RJ;1014;-;RegioJet;Ostrava hl. n.;14:46;Praha-Zahradní Město;18:32;363;;;;
+RJ;1016;-;RegioJet;Havířov;16:24;Praha-Zahradní Město;20:30;381;;;;Odkaz
+R;1300;R23;RegioJet;Kolín;7:20;Ústí n.L.hl.n.;9:21;135;;;;
+R;1308;R23;RegioJet;Kolín;15:20;Ústí n.L.hl.n.;17:21;135;;;;Odkaz
+R;1307;R23;RegioJet;Ústí n.L.hl.n.;10:33;Kolín;12:36;135;;;;
+R;1315;R23;RegioJet;Ústí n.L.hl.n.;18:33;Kolín;20:36;135;;;;Odkaz
+;;;;;;;;;;;;
+;;;;;;;;;;;;

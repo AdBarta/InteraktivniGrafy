@@ -27,10 +27,10 @@ function main(cast, data1, data2){
     }
 }
 
-function nactiData() {
+async function nactiData() {
   try {
-    let datasetData = fetch("Data.csv");
-    let textData = datasetData.text();   
+    let datasetData = await fetch("Data.csv");
+    let textData = await datasetData.text();   
 
     let radky = textData.split("\n");
 
@@ -62,7 +62,7 @@ function nactiData() {
                 else if (bunka == "" || bunka == "null"){
                     bunky_radek[d] = "null";
                 } 
-                else if (!(isNan(Number(bunka)))){
+                else if (!(isNaN(Number(bunka)))){
                     bunky_radek[d] = Number(bunka);
                 }
                 else{
@@ -82,9 +82,9 @@ function nactiData() {
   }
 }
 
-function nactiSpoje(){
-    let datasetData = fetch("Spoje.csv");
-    let textData = datasetData.text();
+async function nactiSpoje(){
+    let datasetData = await fetch("Spoje.csv");
+    let textData = await datasetData.text();
 
     let radky = textData.split("\n");
 

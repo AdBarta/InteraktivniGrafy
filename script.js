@@ -2,53 +2,95 @@ const graf = document.getElementById('PrvniGraf');
 
 main(1, 0, 0);
 
-async function nactiData() {
+function main(cast, data1, data2){
+    if (cast == 1){
+        nactiData();
+    }
+    else if (cast == 2){
+        let seznamData = data1; // [][]
+        let prvniRadekData = data2; // []
+
+        
+    } else if (cast == 3){
+        let prumery = data1;
+        let datumy = data2;
+        console.log("Průměry: " + prumery);
+        console.log("Datumy: " + datumy);   
+        vytvorGraf("line", datumy , "Průměrné zpoždění na den v minutách", prumery)
+    }
+    else if (cast == 4){
+        let seznam = data1; // [][]
+        let prvniRadek = data2; // []
+
+        console.log(seznam[8]);
+        prumer_za_den(seznam);
+    }
+}
+
+function nactiData() {
   try {
-    let datasetData = await fetch('Data.csv');
+    let datasetData = fetch("Data.csv");
+    let textData = datasetData.text();   
 
-    let textData = await datasetData.text();   
+    let radky = textData.split("\n");
 
-    let radkyData = textData.split('\n');
-
-    let prvniRadek = radkyData[0].split(';');
-
-    let pocetBunek = prvniRadek.length;
+    let pocetBunekVRadku = 61;
 
     let seznam = [];
 
-    for (let i = 3; i < radkyData.length; i++){
+    let prvniRadek = [];
 
-        let bunky_radek = radkyData[i].split(';');
+    for (let i = 0; i < radky.length; i++){
 
-        for (let d = 1; d < pocetBunek; d++){
-            let bunka = bunky_radek[d];
-            if (bunka == "" || bunka == "null"){
-                bunky_radek[d] = "null";
-            } else{
-                if (isNaN(bunka)){
-                    try {
-                        let rozdeleno = bunka.split(',');
-                        bunky_radek[d] = Number(rozdeleno[0]);
-                    } catch(chyba){
-                        continue;
-                    }
-                } else{
+        let bunky_radek = radky[i].split(';');
+
+        for (let d = 1; d < pocetBunekVRadku; d++){
+            if (i == 0){
+                prvniRadek[d - 1] = bunky_radek[d];
+            }
+            else if (i == 1){
+                i = 3;
+            }
+            else{
+
+                let bunka = bunky_radek[d];
+
+                if (bunka.includes(",")){
+                    let rozdeleno = bunka.split(',');
+                    bunky_radek[d] = Number(rozdeleno[0]);
+                }
+                else if (bunka == "" || bunka == "null"){
+                    bunky_radek[d] = "null";
+                } 
+                else if (!(isNan(Number(bunka)))){
                     bunky_radek[d] = Number(bunka);
                 }
-                
+                else{
+                    console.error("Hodnota " + bunka + " neodpovídá standardu (). Řádek: " + i+1 + " sloupec: " + d+2);
+                }
             }
         }
-        seznam.push(bunky_radek);
+        if (i >= 3){
+            seznam.push(bunky_radek);
+        }
     }
 
-    main(2, seznam, prvniRadek);
+    main(4, seznam, prvniRadek);
 
   } catch (chyba) {
     console.error("Při stahování nebo zpracování nastala chyba:", chyba);
   }
 }
 
-async function vytvorGraf(typ, labelY, labelData, dataX){
+function nactiSpoje(){
+    let datasetData = fetch("Spoje.csv");
+    let textData = datasetData.text();
+
+    let radky = textData.split("\n");
+
+}
+
+function vytvorGraf(typ, labelY, labelData, dataX){
     new Chart(graf, {
         type: typ,
         data: {
@@ -61,31 +103,15 @@ async function vytvorGraf(typ, labelY, labelData, dataX){
     })
 }
 
-async function vytvorObjekty(){
-
-}
-
-function main(cast, data1, data2){
-    if (cast == 1){
-        nactiData();
-    }
-    else if (cast == 2){
-        let seznam = data1; // [][]
-        let prvniRadek = data2; // []
-
-        console.log(seznam[8]);
-        prumer_za_den(seznam);
-        
-    } else if (cast == 3){
-        let prumery = data1;
-        let datumy = data2;
-        console.log("Průměry: " + prumery);
-        console.log("Datumy: " + datumy);   
-        vytvorGraf('line', datumy , "Průměrné zpoždění na den v minutách", prumery)
+function vytvorObjekty(){
+    const spoj = {
+        cislo,
     }
 }
+
 
 // Další funkce
+
 function prumer(radek){
     let celkem = 0;
     let pocetHodnot = 0;
@@ -102,7 +128,7 @@ function prumer(radek){
     return vysledek;                                                                              
 }
 
-async function prumer_za_den(seznam){
+function prumer_za_den(seznam){
     let prumery = [];
     let datumy = nahrajDatumy(seznam);
     for (let i = 3; i < seznam.length; i++){

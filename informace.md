@@ -1,3 +1,5 @@
 - https://www.w3schools.com/html/html_css.asp
 - https://stackoverflow.com/questions/966225/how-can-i-create-a-two-dimensional-array-in-javascript
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round
+- https://www.w3schools.com/js/js_break.asp
+- https://www.w3schools.com/js/js_objects.asp

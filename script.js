@@ -1,6 +1,5 @@
-const graf = document.getElementById('PrvniGraf');
-
 main(1, 0, 0);
+console.log("funguje");
 
 function main(cast, data1, data2){
     if (cast == 1){
@@ -34,8 +33,6 @@ async function nactiData() {
 
     let radky = textData.split("\n");
 
-    let pocetBunekVRadku = 61;
-
     let seznam = [];
 
     let prvniRadek = [];
@@ -44,30 +41,28 @@ async function nactiData() {
 
         let bunky_radek = radky[i].split(';');
 
-        for (let d = 1; d < pocetBunekVRadku; d++){
+        for (let d = 1; d < bunky_radek.length; d++){
+
+            let bunka = bunky_radek[d];
+
             if (i == 0){
                 prvniRadek[d - 1] = bunky_radek[d];
             }
-            else if (i == 1){
-                i = 3;
+            else if (i == 1 || i == 2){
+                break;
+            }
+            else if (bunka == "" || bunka == "null"){
+            bunky_radek[d] = "null";
+            } 
+            else if (bunka.includes(",")){
+                let rozdeleno = bunka.split(',');
+                bunky_radek[d] = Number(rozdeleno[0]);
+            }
+            else if (!(isNaN(Number(bunka)))){
+                bunky_radek[d] = Number(bunka);
             }
             else{
-
-                let bunka = bunky_radek[d];
-
-                if (bunka.includes(",")){
-                    let rozdeleno = bunka.split(',');
-                    bunky_radek[d] = Number(rozdeleno[0]);
-                }
-                else if (bunka == "" || bunka == "null"){
-                    bunky_radek[d] = "null";
-                } 
-                else if (!(isNaN(Number(bunka)))){
-                    bunky_radek[d] = Number(bunka);
-                }
-                else{
-                    console.error("Hodnota " + bunka + " neodpovídá standardu (). Řádek: " + i+1 + " sloupec: " + d+2);
-                }
+                console.error("Hodnota " + bunka + " neodpovídá standardu (). Řádek: " + (i+1) + " sloupec: " + (d+2));
             }
         }
         if (i >= 3){
@@ -78,19 +73,12 @@ async function nactiData() {
     main(4, seznam, prvniRadek);
 
   } catch (chyba) {
-    console.error("Při stahování nebo zpracování nastala chyba:", chyba);
+    console.error("Při načítání souboru Data.csv nastala chyba: ", chyba);
   }
 }
 
-async function nactiSpoje(){
-    let datasetData = await fetch("Spoje.csv");
-    let textData = await datasetData.text();
-
-    let radky = textData.split("\n");
-
-}
-
 function vytvorGraf(typ, labelY, labelData, dataX){
+    const graf = document.getElementById('PrvniGraf');
     new Chart(graf, {
         type: typ,
         data: {
@@ -102,13 +90,6 @@ function vytvorGraf(typ, labelY, labelData, dataX){
         },
     })
 }
-
-function vytvorObjekty(){
-    const spoj = {
-        cislo,
-    }
-}
-
 
 // Další funkce
 
@@ -131,7 +112,7 @@ function prumer(radek){
 function prumer_za_den(seznam){
     let prumery = [];
     let datumy = nahrajDatumy(seznam);
-    for (let i = 3; i < seznam.length; i++){
+    for (let i = 0; i < seznam.length; i++){
         prumery.push(prumer(seznam[i]));
     }
     main(3, prumery, datumy);
@@ -139,7 +120,7 @@ function prumer_za_den(seznam){
 
 function nahrajDatumy(seznam){
     let datumy = [];
-    for (let i = 3; i < seznam.length; i++){
+    for (let i = 0; i < seznam.length; i++){
         datumy.push(seznam[i][0]);
     }
     return datumy;

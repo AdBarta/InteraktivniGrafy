@@ -21,7 +21,7 @@ function main(cast, data1, data2){
         let seznam = data1; // [][]
         let prvniRadek = data2; // []
 
-        console.log(seznam[8]);
+        console.log(seznam[5]);
         prumer_za_den(seznam);
     }
 }
@@ -93,13 +93,16 @@ function vytvorGraf(typ, labelY, labelData, dataX){
 
 // Další funkce
 
-function prumer(radek){
+function prumer(radek, k){
     let celkem = 0;
     let pocetHodnot = 0;
     for (let i = 1; i < radek.length; i++){
         let cislo = radek[i];
 
         if (!(cislo == "null")){
+            if (k == 44){
+                console.log(cislo);
+            }
             celkem = celkem + radek[i];
             pocetHodnot = pocetHodnot + 1;
         }
@@ -113,7 +116,7 @@ function prumer_za_den(seznam){
     let prumery = [];
     let datumy = nahrajDatumy(seznam);
     for (let i = 0; i < seznam.length; i++){
-        prumery.push(prumer(seznam[i]));
+        prumery.push(prumer(seznam[i], i));
     }
     main(3, prumery, datumy);
 }
